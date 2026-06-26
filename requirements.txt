@@ -1,0 +1,34 @@
+# --- Web framework / server ---
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+gunicorn==22.0.0
+python-multipart==0.0.9          # multipart/form-data парсване (frames[] + metadata)
+
+# --- Settings / validation ---
+pydantic==2.7.4
+pydantic-settings==2.3.4
+
+# --- Database (PostgreSQL + ORM + migrations) ---
+SQLAlchemy==2.0.31
+psycopg2-binary==2.9.9
+alembic==1.13.2
+
+# --- Image handling ---
+Pillow==10.4.0
+numpy==1.26.4
+
+# --- ML inference (по избор: инсталирай при наличие на модели/ресурс) ---
+# Тези зависимости са тежки. За локален старт без ML те не са задължителни —
+# pipeline-ът работи в "degraded" режим, ако моделите/пакетите липсват.
+# Разкоментирай при наличие на GPU/CPU ресурс и реални тегла на моделите.
+#
+# ultralytics==8.2.48            # YOLOv8 (детекция на ПС и табели)
+# torch==2.3.1                   # PyTorch backend за Ultralytics
+# onnxruntime==1.18.1            # Алтернативен inference backend (.onnx)
+# paddlepaddle==2.6.1            # PaddleOCR backend
+# paddleocr==2.7.3               # OCR на регистрационни табели
+# opencv-python-headless==4.10.0.84
+
+# --- Dev / тестове ---
+pytest==8.2.2
+httpx==0.27.0                    # TestClient зависимост за FastAPI тестове

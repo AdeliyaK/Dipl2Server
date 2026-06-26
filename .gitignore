@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Среда / тайни
+.env
+
+# Съхранени кадри и тегла на модели (не се версионират)
+storage/
+models/*.pt
+models/*.onnx
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store

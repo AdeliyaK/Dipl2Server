@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: anpr
+      POSTGRES_PASSWORD: anpr
+      POSTGRES_DB: anpr
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anpr"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # В контейнера host-ът на базата е името на услугата "db".
+      DATABASE_URL: postgresql+psycopg2://anpr:anpr@db:5432/anpr
+      STORAGE_DIR: /app/storage/frames
+      VEHICLE_MODEL_PATH: /app/models/yolov8m.pt
+      PLATE_MODEL_PATH: /app/models/yolov8_plate.pt
+    ports:
+      - "8000:8000"
+    volumes:
+      # Кадри и тегла на модели се монтират от хоста (placeholder зареждане).
+      - ./storage:/app/storage
+      - ./models:/app/models
+
+volumes:
+  pgdata:
